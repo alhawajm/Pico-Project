@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-09-01T12:18:39.648Z",
+  "startedAt": "2026-09-01T12:18:39.409Z",
+  "apiBaseUrl": "http://localhost:4000",
+  "manifest": {
+    "path": "C:\\Project\\Pico Project\\docs\\templates\\wathiqa-manifest-template.csv",
+    "format": "csv",
+    "source": "moi-final-import-YYYYMMDD",
+    "bytes": 759,
+    "checksumSha256": "3d0dc42441bfff253aecd586c4749de5d7c5f3b505ec0b60b068bb217fc6cb56",
+    "records": 4
+  },
+  "mediaSummary": {
+    "totalRefs": 9,
+    "documentRefs": 4,
+    "photoRefs": 3,
+    "videoRefs": 2,
+    "missingAllMedia": 0
+  },
+  "mode": "DRY_RUN_ONLY",
+  "dryRunReport": {
+    "batchId": "dry_351ffb1770bd31fa",
+    "mode": "DRY_RUN",
+    "source": "moi-final-import-YYYYMMDD",
+    "receivedAt": "2026-09-01T12:18:39.646Z",
+    "totals": {
+      "records": 4,
+      "created": 4,
+      "updated": 0,
+      "failed": 0,
+      "mediaLinked": 9,
+      "warnings": 0
+    },
+    "rows": [
+      {
+        "externalKey": "moi-0001",
+        "status": "WOULD_CREATE",
+        "recordId": "rec_ff787f0b861ffdf0b3",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "externalKey": "moi-0002",
+        "status": "WOULD_CREATE",
+        "recordId": "rec_feedfea792f40172d5",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "externalKey": "moi-0003",
+        "status": "WOULD_CREATE",
+        "recordId": "rec_6f108383ccdf1dc8a8",
+        "warnings": [],
+        "errors": []
+      },
+      {
+        "externalKey": "moi-0004",
+        "status": "WOULD_CREATE",
+        "recordId": "rec_f2fca37e978237737a",
+        "warnings": [],
+        "errors": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": false,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@wathiqa/shared-types": ["packages/shared-types/src/index.ts"],
+      "@wathiqa/search": ["packages/search/src/index.ts"],
+      "@wathiqa/validation": ["packages/validation/src/index.ts"],
+      "@wathiqa/api-client": ["packages/api-client/src/index.ts"],
+      "@wathiqa/i18n": ["packages/i18n/src/index.ts"],
+      "@wathiqa/ui-tokens": ["packages/ui-tokens/src/index.ts"]
+    }
+  }
+}

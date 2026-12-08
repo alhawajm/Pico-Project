@@ -1,0 +1,2 @@
+ALTER TABLE "museum_sessions"
+ADD COLUMN "bookPageIndex" INTEGER NOT NULL DEFAULT 0;

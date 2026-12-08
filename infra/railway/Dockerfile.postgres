@@ -1,0 +1,4 @@
+FROM postgres:17-bookworm
+COPY infra/railway/until-sunday.sh /usr/local/bin/until-sunday.sh
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/until-sunday.sh"]
+CMD ["docker-entrypoint.sh", "postgres"]

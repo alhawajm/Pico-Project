@@ -1,0 +1,14 @@
+.page { min-height: 100dvh; background: #fff; color: #2d2b26; }
+.brand { background: #ce1126; padding: 28px 24px; text-align: center; }
+.brand img { display: block; width: min(600px, 100%); height: auto; max-height: 120px; object-fit: contain; margin: auto; }
+.content { max-width: 960px; margin: auto; padding: 48px 24px; }
+.content h1 { margin: 0; font-size: 30px; line-height: 1.4; overflow-wrap: anywhere; }
+.subtitle { color: #6f6548; font-size: 18px; margin: 12px 0 36px; }
+.links section { border-top: 1px solid #b8ad8f; padding: 24px 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; }
+.links h2 { font-size: 20px; line-height: 1.5; margin: 8px 0; }
+.links section > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid #887c58; border-radius: 4px; color: #514a35; font-size: 16px; line-height: 1.6; }
+.links a:hover, .links a:focus-visible { background: #ce1126; border-color: #ce1126; color: #fff; }
+.links a:focus-visible { outline: 2px solid #2d2b26; outline-offset: 3px; }
+.footer { border-top: 1px solid #b8ad8f; margin-top: 8px; padding-top: 24px; font-size: 14px; color: #6f6548; }
+@media (max-width: 620px) { .links section { grid-template-columns: minmax(0, 1fr); } .content { padding-top: 32px; } .content h1 { font-size: 24px; } }

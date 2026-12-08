@@ -1,0 +1,30 @@
+node_modules/
+.next/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Local data, uploads, credentials, and generated reports
+/var/
+apps/*/var/media/
+/tmp/
+/logs/
+/artifacts/
+/playwright-report/
+/test-results/
+/.agents/
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+pnpm-lock.yaml.tmp
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

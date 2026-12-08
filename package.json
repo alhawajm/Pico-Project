@@ -1,0 +1,48 @@
+{
+  "name": "wathiqa",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.5",
+  "scripts": {
+    "dev": "node scripts/run-workspaces.mjs dev --parallel",
+    "start": "node scripts/run-workspaces.mjs start --parallel",
+    "build": "node scripts/run-workspaces.mjs build",
+    "typecheck": "node scripts/run-workspaces.mjs typecheck",
+    "lint": "node scripts/run-workspaces.mjs lint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:load": "node scripts/load-smoke.mjs",
+    "brand:check": "node scripts/check-brand-colors.mjs",
+    "design:check": "node scripts/check-version-117-assets.mjs",
+    "verify": "node scripts/check-brand-colors.mjs && node scripts/check-version-117-assets.mjs && node scripts/run-workspaces.mjs typecheck && node scripts/run-workspaces.mjs lint && vitest run",
+    "demo:rehearse": "node scripts/rehearse-demo.mjs",
+    "acceptance:capture": "node scripts/capture-acceptance-evidence.mjs",
+    "import:rehearse": "node scripts/rehearse-import.mjs",
+    "walkthrough:prep": "node scripts/prepare-operator-walkthrough.mjs",
+    "museum:check": "node scripts/check-museum-showcase.mjs",
+    "museum:rehearse": "node scripts/rehearse-museum-screens.mjs",
+    "showcase:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-MuseumExperience.ps1",
+    "showcase:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Stop-MuseumExperience.ps1",
+    "env:check": "node scripts/check-production-env.mjs",
+    "db:generate": "pnpm --filter @wathiqa/api db:generate",
+    "db:migrate": "pnpm --filter @wathiqa/api db:migrate",
+    "db:migrate:dev": "pnpm --filter @wathiqa/api db:migrate:dev",
+    "db:push": "pnpm --filter @wathiqa/api db:push",
+    "db:seed": "pnpm --filter @wathiqa/api db:seed",
+    "source:import": "corepack pnpm --filter @wathiqa/api exec tsx ../../scripts/import-resilience-source.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "1.55.0",
+    "@types/node": "^20.19.9",
+    "sharp": "0.34.3",
+    "turbo": "^2.5.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "page-flip@2.0.7": "patches/page-flip@2.0.7.patch"
+    }
+  }
+}

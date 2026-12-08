@@ -1,0 +1,26 @@
+{
+  "name": "@wathiqa/museum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "start": "next start -p 3001",
+    "build": "next build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@wathiqa/i18n": "workspace:*",
+    "@wathiqa/shared-types": "workspace:*",
+    "lucide-react": "0.468.0",
+    "next": "14.2.35",
+    "page-flip": "2.0.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7"
+  }
+}

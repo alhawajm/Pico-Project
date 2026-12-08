@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-09-01T12:05:50.803Z",
+  "mode": "STRICT",
+  "status": "FAIL",
+  "urls": {
+    "api": "http://localhost:4100",
+    "web": "http://localhost:3100",
+    "museum": "http://localhost:3101",
+    "admin": "http://localhost:3102"
+  },
+  "checks": [
+    {
+      "name": "Admin operator guide",
+      "status": "PASS",
+      "detail": "docs/admin-operator-guide.md",
+      "checkedAt": "2026-09-01T12:05:50.809Z"
+    },
+    {
+      "name": "Museum operations guide",
+      "status": "PASS",
+      "detail": "docs/museum-operations-guide.md",
+      "checkedAt": "2026-09-01T12:05:50.809Z"
+    },
+    {
+      "name": "Troubleshooting guide",
+      "status": "PASS",
+      "detail": "docs/troubleshooting-guide.md",
+      "checkedAt": "2026-09-01T12:05:50.809Z"
+    },
+    {
+      "name": "Archive manifest CSV template",
+      "status": "PASS",
+      "detail": "docs/templates/wathiqa-manifest-template.csv",
+      "checkedAt": "2026-09-01T12:05:50.810Z"
+    },
+    {
+      "name": "Archive manifest JSON template",
+      "status": "PASS",
+      "detail": "docs/templates/wathiqa-manifest-template.json",
+      "checkedAt": "2026-09-01T12:05:50.811Z"
+    },
+    {
+      "name": "Bulk media manifest template",
+      "status": "PASS",
+      "detail": "docs/templates/wathiqa-bulk-media-manifest-template.json",
+      "checkedAt": "2026-09-01T12:05:50.811Z"
+    },
+    {
+      "name": "Walkthrough feedback template",
+      "status": "PASS",
+      "detail": "docs/templates/operator-walkthrough-feedback.md",
+      "checkedAt": "2026-09-01T12:05:50.811Z"
+    },
+    {
+      "name": "API health",
+      "status": "FAIL",
+      "detail": "http://localhost:4100/v1/health - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.898Z"
+    },
+    {
+      "name": "API deep health",
+      "status": "FAIL",
+      "detail": "http://localhost:4100/v1/health/deep - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.903Z"
+    },
+    {
+      "name": "Admin auth provider",
+      "status": "FAIL",
+      "detail": "http://localhost:4100/v1/admin/auth/provider - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.906Z"
+    },
+    {
+      "name": "Public Arabic homepage",
+      "status": "FAIL",
+      "detail": "http://localhost:3100/ar - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.911Z"
+    },
+    {
+      "name": "Admin home",
+      "status": "FAIL",
+      "detail": "http://localhost:3102/ar - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.917Z"
+    },
+    {
+      "name": "Admin ingestion",
+      "status": "FAIL",
+      "detail": "http://localhost:3102/ar/ingest - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.921Z"
+    },
+    {
+      "name": "Admin records",
+      "status": "FAIL",
+      "detail": "http://localhost:3102/ar/records - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.925Z"
+    },
+    {
+      "name": "Admin users",
+      "status": "FAIL",
+      "detail": "http://localhost:3102/ar/users - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.931Z"
+    },
+    {
+      "name": "Admin monitoring",
+      "status": "FAIL",
+      "detail": "http://localhost:3102/ar/monitoring - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.935Z"
+    },
+    {
+      "name": "Museum tablet console",
+      "status": "FAIL",
+      "detail": "http://localhost:3101/ar/console - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.938Z"
+    },
+    {
+      "name": "Museum document display",
+      "status": "FAIL",
+      "detail": "http://localhost:3101/ar/display/document - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.941Z"
+    },
+    {
+      "name": "Museum photo display",
+      "status": "FAIL",
+      "detail": "http://localhost:3101/ar/display/photo - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.943Z"
+    },
+    {
+      "name": "Museum video display",
+      "status": "FAIL",
+      "detail": "http://localhost:3101/ar/display/video - fetch failed",
+      "checkedAt": "2026-09-01T12:05:50.947Z"
+    }
+  ],
+  "requiredMaterials": [
+    "MOI-approved archive manifest or template manifest for rehearsal",
+    "Sample decree PDF, ceremony photo, and ceremony video files",
+    "SUPER_ADMIN, ADMIN, and APPROVER accounts or SSO test users",
+    "Tablet plus three display routes or local browser windows",
+    "MOI decision owner for duplicate/data-warning decisions"
+  ],
+  "walkthroughSections": [
+    {
+      "title": "SUPER_ADMIN Account Management",
+      "owner": "MOI senior admin",
+      "outcome": "MOI confirms account creation, role assignment, password reset, deletion, and audit visibility.",
+      "steps": [
+        "Open Admin > Users.",
+        "Create one ADMIN account and one APPROVER account.",
+        "Change the ADMIN account password.",
+        "Update one account name or role.",
+        "Delete a test account that is not the signed-in account.",
+        "Open Admin > Monitoring and confirm account actions appear in audit export."
+      ]
+    },
+    {
+      "title": "Archive Operator Ingestion",
+      "owner": "MOI archive operator",
+      "outcome": "Operator can validate, ingest, and understand failed/warning rows before committing.",
+      "steps": [
+        "Open Admin > Ingestion.",
+        "Load the MOI manifest or the template manifest.",
+        "Run Validate only.",
+        "Explain created, updated, failed, media linked, and warning totals.",
+        "Resolve or approve warning rows.",
+        "Commit the batch only after the archive owner approves the dry-run report."
+      ]
+    },
+    {
+      "title": "Bulk Media Package Upload",
+      "owner": "MOI archive/media operator",
+      "outcome": "Operator can attach decree PDFs, ceremony photos, and ceremony videos in one controlled package.",
+      "steps": [
+        "Prepare the bulk media manifest JSON.",
+        "Select the PDF/photo/video files listed by fileName.",
+        "Upload the media package.",
+        "Review uploaded and failed rows.",
+        "Open an affected record and confirm document, photo, and video status.",
+        "Re-upload corrected files for any failed rows."
+      ]
+    },
+    {
+      "title": "Approver Review And Publication",
+      "owner": "MOI approver",
+      "outcome": "Approver can verify, publish, withhold, and understand public visibility rules.",
+      "steps": [
+        "Open Admin > Records.",
+        "Filter to INGESTED or VERIFIED records.",
+        "Review Arabic/English names, entity type, year, region, and media.",
+        "Enter a clear action reason.",
+        "Verify a record.",
+        "Publish an approved record.",
+        "Withhold a separate test record with a reason.",
+        "Confirm published records appear publicly and withheld records do not."
+      ]
+    },
+    {
+      "title": "Museum Tablet And Three Screens",
+      "owner": "Bahrain National Museum operations",
+      "outcome": "Museum operations can run the tablet search, display reveal, and idle attract mode without blank screens.",
+      "steps": [
+        "Open the tablet console.",
+        "Open screen 1 document, screen 2 photo, and screen 3 video routes.",
+        "Confirm all screens show attract mode while idle.",
+        "Search for a known published name on the tablet.",
+        "Select the intended result.",
+        "Confirm screen 1 shows decree/document, screen 2 photo, and screen 3 video or fallback panel.",
+        "Reset or let the installation return to attract mode."
+      ]
+    },
+    {
+      "title": "Evidence And Sign-Off",
+      "owner": "Delivery team and MOI decision owner",
+      "outcome": "The walkthrough ends with captured evidence, open issues, owners, and sign-off status.",
+      "steps": [
+        "Run pnpm acceptance:capture against the selected environment.",
+        "Export audit CSV after publication or test account actions.",
+        "Capture photos of museum attract and reveal mode.",
+        "Complete the feedback template.",
+        "Assign owners for every open issue.",
+        "Confirm whether the walkthrough is accepted, accepted with actions, or blocked."
+      ]
+    }
+  ],
+  "feedbackFields": [
+    "Participant name and role",
+    "Observed task outcome",
+    "Issue severity",
+    "Requested change",
+    "Owner",
+    "Decision",
+    "Follow-up date"
+  ]
+}

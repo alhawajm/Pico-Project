@@ -1,0 +1,5 @@
+source,externalKey,entityType,displayNameAr,displayNameEn,regionAr,regionEn,year,documentRef,photoRef,videoRef
+moi-final-import-YYYYMMDD,moi-0001,INDIVIDUAL,محمد الحواج,Mohamed Al Hawaj,المنامة,Manama,2026,documents/moi-0001.pdf,photos/moi-0001.jpg,videos/moi-0001.mp4
+moi-final-import-YYYYMMDD,moi-0002,FAMILY,عائلة الحواج,Al Hawaj Family,المحرق,Muharraq,2026,documents/moi-0002.pdf,photos/moi-0002.jpg,
+moi-final-import-YYYYMMDD,moi-0003,ORGANISATION,مؤسسة وطنية,National Organisation,المنامة,Manama,2026,documents/moi-0003.pdf,,
+moi-final-import-YYYYMMDD,moi-0004,MINISTRY,وزارة نموذجية,Sample Ministry,المنامة,Manama,2026,documents/moi-0004.pdf,photos/moi-0004.jpg,videos/moi-0004.mp4

@@ -1,0 +1,187 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EntityType {
+  INDIVIDUAL
+  FAMILY
+  ORGANISATION
+  MINISTRY
+}
+
+enum MediaKind {
+  DOCUMENT
+  PHOTO
+  VIDEO
+}
+
+enum MediaCollection {
+  DOCUMENT
+  PHOTO
+  VIDEO
+  BOOK
+  CERTIFICATE
+  LOGO
+}
+
+enum MediaStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum RecordStatus {
+  INGESTED
+  VERIFIED
+  PUBLISHED
+  WITHHELD
+}
+
+enum BatchStatus {
+  RECEIVED
+  VALIDATING
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  APPROVER
+  ADMIN
+  CURATOR
+  INGEST_OPERATOR
+  VIEWER
+}
+
+model Record {
+  id             String       @id
+  externalKey    String       @unique
+  entityType     EntityType
+  displayNameAr  String
+  displayNameEn  String?
+  nameNormalized String
+  regionAr       String?
+  regionEn       String?
+  year           Int?
+  status         RecordStatus @default(INGESTED)
+  verifiedAt     DateTime?
+  publishedAt    DateTime?
+  coverMediaId   String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  mediaItems     MediaItem[]
+
+  @@index([entityType])
+  @@index([status])
+  @@index([displayNameAr])
+  @@index([displayNameEn])
+  @@map("records")
+}
+
+model MediaItem {
+  id              String      @id
+  recordId        String
+  record          Record      @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  kind            MediaKind
+  collection      MediaCollection?
+  status          MediaStatus @default(READY)
+  sortOrder       Int         @default(0)
+  titleAr         String?
+  titleEn         String?
+  sourceRef       String?
+  storageKey      String?
+  mimeType        String?
+  bytes           Int?
+  checksumSha256  String?
+  cdnPath         String?
+  posterPath      String?
+  pages           Int?
+  width           Int?
+  height          Int?
+  durationSeconds Int?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([recordId, sortOrder])
+  @@index([status])
+  @@map("media_items")
+}
+
+model IngestBatch {
+  id              String      @id
+  source          String
+  status          BatchStatus @default(COMPLETE)
+  totals          Json
+  report          Json
+  startedByUserId String?
+  startedAt       DateTime    @default(now())
+  finishedAt      DateTime?
+
+  @@index([startedAt])
+  @@map("ingest_batches")
+}
+
+model AdminUser {
+  id           String    @id
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  role         AdminRole
+  mfaSecret    String?
+  mfaEnabled   Boolean   @default(false)
+  lastLoginAt  DateTime?
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([role])
+  @@map("admin_users")
+}
+
+model AuditLog {
+  id         String   @id
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  before     Json?
+  after      Json?
+  reason     String?
+  ip         String?
+  userAgent  String?
+  occurredAt DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([occurredAt])
+  @@map("audit_logs")
+}
+
+model MuseumSession {
+  id            String   @id
+  recordId      String?
+  selectedAt    DateTime?
+  bookPageIndex Int      @default(0)
+  revision      Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@map("museum_sessions")
+}
+
+model MuseumDisplay {
+  screen     String   @id
+  instanceId String
+  locale     String
+  route      String
+  userAgent  String?
+  lastSeenAt DateTime
+  updatedAt  DateTime @updatedAt
+
+  @@index([lastSeenAt])
+  @@map("museum_displays")
+}

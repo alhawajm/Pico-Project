@@ -1,0 +1,28 @@
+{
+  "source": "moi-final-import-YYYYMMDD",
+  "records": [
+    {
+      "externalKey": "moi-0001",
+      "entityType": "INDIVIDUAL",
+      "displayNameAr": "محمد الحواج",
+      "displayNameEn": "Mohamed Al Hawaj",
+      "regionAr": "المنامة",
+      "regionEn": "Manama",
+      "year": 2026,
+      "documentRef": "documents/moi-0001.pdf",
+      "photoRef": "photos/moi-0001.jpg",
+      "videoRef": "videos/moi-0001.mp4"
+    },
+    {
+      "externalKey": "moi-0002",
+      "entityType": "FAMILY",
+      "displayNameAr": "عائلة الحواج",
+      "displayNameEn": "Al Hawaj Family",
+      "regionAr": "المحرق",
+      "regionEn": "Muharraq",
+      "year": 2026,
+      "documentRef": "documents/moi-0002.pdf",
+      "photoRef": "photos/moi-0002.jpg"
+    }
+  ]
+}

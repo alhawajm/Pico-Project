@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-07-09T08:41:35.170Z",
+  "status": "PASS",
+  "urls": {
+    "api": "http://localhost:4100",
+    "web": "http://localhost:3100",
+    "museum": "http://localhost:3101",
+    "admin": "http://localhost:3102"
+  },
+  "checks": [
+    {
+      "name": "API discovery",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/health (83 bytes)",
+      "checkedAt": "2026-07-09T08:41:35.346Z"
+    },
+    {
+      "name": "Web discovery",
+      "status": "PASS",
+      "detail": "http://localhost:3100/ar (11098 bytes)",
+      "checkedAt": "2026-07-09T08:41:35.573Z"
+    },
+    {
+      "name": "Museum discovery",
+      "status": "PASS",
+      "detail": "http://localhost:3101/ar/console (7588 bytes)",
+      "checkedAt": "2026-07-09T08:41:36.007Z"
+    },
+    {
+      "name": "Admin discovery",
+      "status": "PASS",
+      "detail": "http://localhost:3102/ar (8350 bytes)",
+      "checkedAt": "2026-07-09T08:41:36.189Z"
+    },
+    {
+      "name": "API health",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/health",
+      "checkedAt": "2026-07-09T08:41:36.202Z"
+    },
+    {
+      "name": "API deep health",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/health/deep",
+      "checkedAt": "2026-07-09T08:41:36.227Z"
+    },
+    {
+      "name": "Admin auth provider",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/admin/auth/provider",
+      "checkedAt": "2026-07-09T08:41:36.246Z"
+    },
+    {
+      "name": "Admin login",
+      "status": "PASS",
+      "detail": "admin@moi.local",
+      "checkedAt": "2026-07-09T08:41:36.787Z"
+    },
+    {
+      "name": "Admin monitoring",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/admin/monitoring",
+      "checkedAt": "2026-07-09T08:41:36.923Z"
+    },
+    {
+      "name": "Audit CSV export",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/admin/audit/export (88 bytes)",
+      "checkedAt": "2026-07-09T08:41:36.952Z"
+    },
+    {
+      "name": "Public search",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/search?q=Al%20Hawaj%20Family&type=ALL",
+      "checkedAt": "2026-07-09T08:41:37.069Z"
+    },
+    {
+      "name": "Public record API",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/records/rec_al_hawaj_family",
+      "checkedAt": "2026-07-09T08:41:37.072Z"
+    },
+    {
+      "name": "Signed media URL DOCUMENT",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/media/rec_al_hawaj_family_document/url",
+      "checkedAt": "2026-07-09T08:41:37.123Z"
+    },
+    {
+      "name": "Signed media URL PHOTO",
+      "status": "PASS",
+      "detail": "http://localhost:4100/v1/media/rec_al_hawaj_family_photo/url",
+      "checkedAt": "2026-07-09T08:41:37.133Z"
+    },
+    {
+      "name": "Public Arabic home",
+      "status": "PASS",
+      "detail": "http://localhost:3100/ar (11098 bytes)",
+      "checkedAt": "2026-07-09T08:41:37.868Z"
+    },
+    {
+      "name": "Public English home",
+      "status": "PASS",
+      "detail": "http://localhost:3100/en (11251 bytes)",
+      "checkedAt": "2026-07-09T08:41:38.204Z"
+    },
+    {
+      "name": "Public record page",
+      "status": "PASS",
+      "detail": "http://localhost:3100/ar/record/rec_al_hawaj_family (9049 bytes)",
+      "checkedAt": "2026-07-09T08:41:38.321Z"
+    },
+    {
+      "name": "Admin monitoring page",
+      "status": "PASS",
+      "detail": "http://localhost:3102/ar/monitoring (8734 bytes)",
+      "checkedAt": "2026-07-09T08:41:38.789Z"
+    },
+    {
+      "name": "Museum console",
+      "status": "PASS",
+      "detail": "http://localhost:3101/ar/console (7588 bytes)",
+      "checkedAt": "2026-07-09T08:41:38.917Z"
+    },
+    {
+      "name": "Museum document display",
+      "status": "PASS",
+      "detail": "http://localhost:3101/ar/display/document (8164 bytes)",
+      "checkedAt": "2026-07-09T08:41:42.505Z"
+    },
+    {
+      "name": "Museum photo display",
+      "status": "PASS",
+      "detail": "http://localhost:3101/ar/display/photo (8051 bytes)",
+      "checkedAt": "2026-07-09T08:41:42.583Z"
+    },
+    {
+      "name": "Museum video display",
+      "status": "PASS",
+      "detail": "http://localhost:3101/ar/display/video (8019 bytes)",
+      "checkedAt": "2026-07-09T08:41:42.681Z"
+    }
+  ],
+  "selectedRecord": {
+    "id": "rec_al_hawaj_family",
+    "displayNameAr": "عائلة الحواج",
+    "displayNameEn": "Al Hawaj Family",
+    "entityType": "FAMILY",
+    "mediaItems": [
+      {
+        "id": "rec_al_hawaj_family_document",
+        "kind": "DOCUMENT",
+        "status": "READY"
+      },
+      {
+        "id": "rec_al_hawaj_family_photo",
+        "kind": "PHOTO",
+        "status": "READY"
+      }
+    ]
+  },
+  "admin": {
+    "provider": "local",
+    "monitoring": {
+      "records": {
+        "total": 4,
+        "byStatus": {
+          "INGESTED": 0,
+          "VERIFIED": 1,
+          "PUBLISHED": 3,
+          "WITHHELD": 0
+        },
+        "byEntityType": {
+          "INDIVIDUAL": 1,
+          "FAMILY": 1,
+          "ORGANISATION": 1,
+          "MINISTRY": 1
+        },
+        "pendingReview": 1,
+        "publicRecords": 3,
+        "withheldRecords": 0
+      },
+      "media": {
+        "withDocument": 4,
+        "withPhoto": 3,
+        "withVideo": 2,
+        "completeSet": 2,
+        "missingAll": 0
+      },
+      "ingestion": {
+        "batches": 0,
+        "recordsReceived": 0,
+        "failed": 0,
+        "warnings": 0
+      },
+      "audit": {
+        "total": 0,
+        "recent": []
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source": "moi-bulk-media-package-001",
+  "items": [
+    {
+      "externalKey": "moi-0001",
+      "kind": "DOCUMENT",
+      "fileName": "moi-0001-document.pdf"
+    },
+    {
+      "externalKey": "moi-0001",
+      "kind": "PHOTO",
+      "fileName": "moi-0001-photo.jpg"
+    },
+    {
+      "externalKey": "moi-0001",
+      "kind": "VIDEO",
+      "fileName": "moi-0001-video.mp4"
+    }
+  ]
+}
